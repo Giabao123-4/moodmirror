@@ -140,7 +140,6 @@ function toggleSidebarCollapse() { document.getElementById('sidebar').classList.
 function openMobileSidebar() { document.getElementById('sidebar').classList.add('mobile-open'); document.getElementById('sidebar-backdrop').classList.add('active'); }
 function closeMobileSidebar() { document.getElementById('sidebar').classList.remove('mobile-open'); document.getElementById('sidebar-backdrop').classList.remove('active'); }
 
-// Tính điểm 1 bản ghi cảm xúc
 function calcEntryScore(emotionKey, intensity) {
   const k = EMOTIONS[emotionKey] ? emotionKey : 'BinhThuong';
   const base = EMOTIONS[k].score;
@@ -150,7 +149,6 @@ function calcEntryScore(emotionKey, intensity) {
   return Math.max(20, Math.round(base * (1.15 - factor * 0.25)));
 }
 
-// Tính toán thống kê 100% từ dữ liệu thực (nhật ký + check-in icon)
 function computeMoodStats() {
   const counts = { VuiVe: 0, NgacNhien: 0, BinhThuong: 0, LoAu: 0, TucGian: 0, BuonBa: 0 };
   const combined = [
