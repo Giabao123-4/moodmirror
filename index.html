@@ -10,13 +10,12 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div id="toast-container" class="toast-container"></div>
   <div id="loading-overlay" class="loading-overlay hidden">
-    <div class="loading-box"><div class="spinner"></div><p id="loading-text">AI đang phân tích dữ liệu...</p></div>
+    <div class="loading-box"><div class="spinner"></div><p id="loading-text">Đang xử lý dữ liệu...</p></div>
   </div>
 
   <!-- TRANG GIỚI THIỆU -->
@@ -44,16 +43,16 @@
       <div class="hero-glow glow-teal"></div>
       <div class="container hero-grid">
         <div class="hero-content">
-          <div class="hero-badge"><i data-lucide="brain-circuit"></i><span>Theo dõi cảm xúc AI &amp; Chăm sóc tinh thần</span></div>
+          <div class="hero-badge"><i data-lucide="brain-circuit"></i><span>Theo dõi cảm xúc &amp; Chăm sóc tinh thần</span></div>
           <h1 class="hero-title">Hiểu cảm xúc của bạn trước khi chúng kiểm soát bạn.</h1>
-          <p class="hero-subtitle">MoodMirror giúp bạn ghi nhận, nhận diện biểu cảm khuôn mặt, phân tích giọng nói và theo dõi sức khỏe tinh thần mỗi ngày dựa trên dữ liệu thực tế của chính bạn.</p>
+          <p class="hero-subtitle">MoodMirror giúp bạn ghi nhận trạng thái qua biểu tượng cảm xúc, phân tích giọng nói, viết nhật ký và nhận lời khuyên tích cực mỗi ngày dựa trên dữ liệu thực tế.</p>
           <div class="hero-cta-group">
             <button class="btn btn-primary btn-lg" onclick="enterApp('dashboard')"><i data-lucide="layout-dashboard"></i><span>Vào bảng điều khiển</span></button>
             <a href="#features" class="btn btn-outline btn-lg"><i data-lucide="compass"></i><span>Khám phá tính năng</span></a>
           </div>
           <div class="hero-trust-row">
             <div class="trust-item"><i data-lucide="shield-check"></i><span>100% dữ liệu lưu riêng tư trên trình duyệt</span></div>
-            <div class="trust-item"><i data-lucide="scan-face"></i><span>Nhận diện khuôn mặt &amp; giọng nói trực tiếp</span></div>
+            <div class="trust-item"><i data-lucide="smile-plus"></i><span>Check-in biểu tượng cảm xúc &amp; lời khuyên tích cực</span></div>
           </div>
         </div>
 
@@ -68,7 +67,7 @@
               <div class="mockup-score-circle"><strong id="hero-preview-score">0</strong><small>/100</small></div>
               <div class="mockup-score-info">
                 <h4>Điểm tâm trạng của bạn</h4>
-                <p id="hero-preview-status">Chưa có dữ liệu ghi nhận. Hãy bắt đầu nhật ký hoặc quét cảm xúc đầu tiên.</p>
+                <p id="hero-preview-status">Chưa có dữ liệu ghi nhận. Hãy chọn biểu tượng cảm xúc hoặc viết nhật ký đầu tiên.</p>
               </div>
             </div>
             <div class="mockup-emotions">
@@ -86,13 +85,13 @@
         <div class="section-header">
           <span class="section-tag">Tính năng cốt lõi</span>
           <h2>Công cụ toàn diện giúp bạn lắng nghe chính mình</h2>
-          <p>Kết hợp nhận diện đa phương thức, nhật ký cảm xúc và thống kê trực quan.</p>
+          <p>Kết hợp check-in biểu tượng cảm xúc, phân tích giọng nói, nhật ký và thống kê trực quan.</p>
         </div>
         <div class="features-grid">
-          <div class="feature-card" onclick="enterApp('emotion-detection')">
-            <div class="feature-icon purple"><i data-lucide="scan-face"></i></div>
-            <h3>Nhận diện khuôn mặt</h3>
-            <p class="feature-desc">Phân tích biểu cảm chính xác qua Webcam trực tiếp hoặc ảnh chân dung tải lên bằng mô hình AI thị giác.</p>
+          <div class="feature-card" onclick="enterApp('emotion-checkin')">
+            <div class="feature-icon purple"><i data-lucide="smile-plus"></i></div>
+            <h3>Check-in cảm xúc</h3>
+            <p class="feature-desc">Chọn biểu tượng thể hiện tâm trạng hiện tại để nhận phân tích chiều sâu và lời khuyên tích cực.</p>
             <span class="feature-link">Trải nghiệm ngay <i data-lucide="chevron-right"></i></span>
           </div>
           <div class="feature-card" onclick="enterApp('voice-analysis')">
@@ -125,7 +124,7 @@
         </div>
         <div class="benefits-grid">
           <div class="benefit-card"><div class="benefit-num">01</div><h3>Tăng khả năng tự nhận thức</h3><p>Nhận ra quy luật cảm xúc theo từng ngày để hiểu rõ điều gì mang lại năng lượng tích cực cho bạn.</p></div>
-          <div class="benefit-card"><div class="benefit-num">02</div><h3>Giảm căng thẳng kịp thời</h3><p>Các bài tập hít thở, thư giãn giác quan 5-4-3-2-1 và gợi ý từ trợ lý AI giúp làm dịu tâm trí nhanh chóng.</p></div>
+          <div class="benefit-card"><div class="benefit-num">02</div><h3>Xoa dịu nỗi buồn kịp thời</h3><p>Khi chọn cảm xúc buồn hoặc lo âu, hệ thống gợi ý lời khuyên tích cực và bài tập thư giãn phù hợp.</p></div>
           <div class="benefit-card"><div class="benefit-num">03</div><h3>Riêng tư &amp; trung thực</h3><p>Không dùng số liệu ảo. Toàn bộ dữ liệu được tính toán từ hoạt động thật và lưu cục bộ trên trình duyệt.</p></div>
         </div>
       </div>
@@ -135,9 +134,9 @@
       <div class="container">
         <div class="section-header"><span class="section-tag">Cách hoạt động</span><h2>3 bước đơn giản mỗi ngày</h2></div>
         <div class="steps-grid">
-          <div class="step-card"><div class="step-icon"><i data-lucide="smile-plus"></i></div><h4>1. Ghi nhận &amp; Nhận diện</h4><p>Viết nhật ký cảm xúc, quét khuôn mặt qua ảnh/camera hoặc thu âm giọng nói.</p></div>
+          <div class="step-card"><div class="step-icon"><i data-lucide="smile-plus"></i></div><h4>1. Chọn icon &amp; Ghi nhận</h4><p>Chọn biểu tượng cảm xúc hiện tại, viết nhật ký hoặc thu âm giọng nói.</p></div>
           <div class="step-card"><div class="step-icon"><i data-lucide="bar-chart-3"></i></div><h4>2. Quan sát xu hướng thực</h4><p>Hệ thống tự động cập nhật điểm tâm trạng, lịch tháng và biểu đồ thống kê từ dữ liệu của bạn.</p></div>
-          <div class="step-card"><div class="step-icon"><i data-lucide="heart-handshake"></i></div><h4>3. Cân bằng tinh thần</h4><p>Thực hành thử thách tích cực, trò chuyện cùng trợ lý AI và xuất báo cáo định kỳ.</p></div>
+          <div class="step-card"><div class="step-icon"><i data-lucide="heart-handshake"></i></div><h4>3. Cân bằng tinh thần</h4><p>Nhận lời khuyên tích cực, thực hành bài tập hít thở và xuất báo cáo định kỳ.</p></div>
         </div>
       </div>
     </section>
@@ -159,7 +158,7 @@
 
         <nav class="sidebar-nav">
           <button class="nav-item active" data-page="dashboard" onclick="navigateTo('dashboard')"><i data-lucide="layout-dashboard"></i><span>Tổng quan</span></button>
-          <button class="nav-item" data-page="emotion-detection" onclick="navigateTo('emotion-detection')"><i data-lucide="scan-face"></i><span>Nhận diện khuôn mặt</span></button>
+          <button class="nav-item" data-page="emotion-checkin" onclick="navigateTo('emotion-checkin')"><i data-lucide="smile-plus"></i><span>Check-in cảm xúc</span></button>
           <button class="nav-item" data-page="voice-analysis" onclick="navigateTo('voice-analysis')"><i data-lucide="mic"></i><span>Phân tích giọng nói</span></button>
           <button class="nav-item" data-page="mood-journal" onclick="navigateTo('mood-journal')"><i data-lucide="book-open-check"></i><span>Nhật ký cảm xúc</span></button>
           <button class="nav-item" data-page="mood-calendar" onclick="navigateTo('mood-calendar')"><i data-lucide="calendar-days"></i><span>Lịch cảm xúc</span></button>
@@ -200,11 +199,11 @@
               <div class="welcome-text">
                 <span class="badge badge-white">Tổng quan cảm xúc</span>
                 <h1 id="dash-welcome-title">Chào mừng bạn đến với MoodMirror!</h1>
-                <p>Mọi chỉ số bên dưới được tổng hợp trực tiếp từ nhật ký, ảnh nhận diện và bản ghi âm thực tế của bạn.</p>
+                <p>Mọi chỉ số bên dưới được tổng hợp trực tiếp từ nhật ký, check-in cảm xúc và bản ghi âm thực tế của bạn.</p>
               </div>
               <div class="welcome-actions">
-                <button class="btn btn-white" onclick="navigateTo('mood-journal')"><i data-lucide="pen-line"></i><span>Viết nhật ký</span></button>
-                <button class="btn btn-teal" onclick="navigateTo('emotion-detection')"><i data-lucide="camera"></i><span>Nhận diện khuôn mặt</span></button>
+                <button class="btn btn-white" onclick="navigateTo('emotion-checkin')"><i data-lucide="smile-plus"></i><span>Check-in cảm xúc</span></button>
+                <button class="btn btn-teal" onclick="navigateTo('mood-journal')"><i data-lucide="pen-line"></i><span>Viết nhật ký</span></button>
               </div>
             </div>
 
@@ -228,7 +227,7 @@
                 </div>
                 <div class="mood-score-display">
                   <div class="score-big"><span id="dash-mood-score">0</span><small> / 100</small></div>
-                  <p id="dash-score-desc" class="score-note">Hãy viết nhật ký hoặc nhận diện cảm xúc để tính điểm thực tế.</p>
+                  <p id="dash-score-desc" class="score-note">Hãy check-in cảm xúc hoặc viết nhật ký để tính điểm thực tế.</p>
                 </div>
                 <div class="progress-track lg"><div id="dash-score-bar" class="progress-fill teal" style="width:0%"></div></div>
               </div>
@@ -260,70 +259,133 @@
 
             <div class="card">
               <div class="card-header">
-                <div><h3 class="card-title">Hoạt động gần đây</h3><p class="card-subtitle">Nhật ký, ảnh khuôn mặt và bản ghi giọng nói mới nhất</p></div>
-                <button class="btn btn-soft-purple btn-sm" onclick="navigateTo('mood-journal')">Xem nhật ký</button>
+                <div><h3 class="card-title">Hoạt động gần đây</h3><p class="card-subtitle">Check-in cảm xúc, nhật ký và bản ghi giọng nói mới nhất</p></div>
+                <button class="btn btn-soft-purple btn-sm" onclick="navigateTo('emotion-checkin')">Check-in ngay</button>
               </div>
               <div id="dashboard-activities" class="activity-list"></div>
             </div>
           </section>
 
-          <!-- 2. NHẬN DIỆN KHUÔN MẶT (WEBCAM & ẢNH TẢI LÊN - CHÍNH XÁC) -->
-          <section id="page-emotion-detection" class="page-section">
+          <!-- 2. CHECK-IN & PHÂN TÍCH BIỂU TƯỢNG CẢM XÚC -->
+          <section id="page-emotion-checkin" class="page-section">
             <div class="page-header">
-              <div><h1>Nhận diện cảm xúc qua khuôn mặt</h1><p>Phân tích biểu cảm chính xác bằng mô hình mạng nơ-ron từ Webcam trực tiếp hoặc ảnh tải lên</p></div>
-              <span id="cam-status-badge" class="badge badge-neutral">Sẵn sàng</span>
+              <div>
+                <h1>Cảm xúc của bạn lúc này như thế nào?</h1>
+                <p>Chọn biểu tượng phản ánh đúng tâm trạng hiện tại để nhận phân tích và lời khuyên tích cực</p>
+              </div>
+              <span id="checkin-status-badge" class="badge badge-purple">Sẵn sàng lắng nghe</span>
             </div>
 
             <div class="two-col-grid">
               <div class="card">
-                <div class="card-header"><div><h3 class="card-title">Khung hình Webcam / Ảnh phân tích</h3><p class="card-subtitle">Tự động khoanh vùng khuôn mặt và đo xác suất biểu cảm thực</p></div></div>
-                <div class="camera-viewport">
-                  <video id="webcam-video" autoplay playsinline muted class="hidden"></video>
-                  <img id="uploaded-face-img" alt="Ảnh khuôn mặt tải lên" class="hidden" />
-                  <canvas id="face-overlay-canvas" class="overlay-canvas"></canvas>
-                  <div id="camera-placeholder" class="camera-placeholder">
-                    <div class="cam-icon-ring"><i data-lucide="scan-face"></i></div>
-                    <h4>Chưa có nguồn hình ảnh</h4>
-                    <p>Nhấn "Bật camera" để quay trực tiếp hoặc tải ảnh chứa khuôn mặt rõ nét để phân tích.</p>
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">Chọn biểu tượng cảm xúc của bạn</h3>
+                    <p class="card-subtitle">Chạm vào biểu tượng gần nhất với cảm nhận của bạn ngay lúc này</p>
                   </div>
                 </div>
 
-                <div class="btn-group-wrap mt-16">
-                  <button class="btn btn-primary" onclick="startCamera()"><i data-lucide="video"></i><span>Bật camera</span></button>
-                  <button class="btn btn-teal" onclick="analyzeCurrentFace()"><i data-lucide="scan-face"></i><span>Phân tích khuôn mặt</span></button>
-                  <button class="btn btn-outline" onclick="captureWebcamPhoto()"><i data-lucide="camera"></i><span>Chụp ảnh</span></button>
-                  <button class="btn btn-outline-danger" onclick="stopCamera()"><i data-lucide="video-off"></i><span>Dừng camera</span></button>
+                <div class="emo-checkin-grid" id="emo-checkin-grid">
+                  <button type="button" class="emo-checkin-card active" data-emotion="VuiVe" onclick="selectCheckinEmotion('VuiVe')">
+                    <span class="emo-checkin-icon">😊</span>
+                    <strong>Vui vẻ</strong>
+                    <small>Lạc quan, hào hứng</small>
+                  </button>
+                  <button type="button" class="emo-checkin-card" data-emotion="BinhThuong" onclick="selectCheckinEmotion('BinhThuong')">
+                    <span class="emo-checkin-icon">😐</span>
+                    <strong>Bình thường</strong>
+                    <small>Ổn định, nhẹ nhàng</small>
+                  </button>
+                  <button type="button" class="emo-checkin-card" data-emotion="NgacNhien" onclick="selectCheckinEmotion('NgacNhien')">
+                    <span class="emo-checkin-icon">😲</span>
+                    <strong>Ngạc nhiên</strong>
+                    <small>Bất ngờ, tò mò</small>
+                  </button>
+                  <button type="button" class="emo-checkin-card" data-emotion="BuonBa" onclick="selectCheckinEmotion('BuonBa')">
+                    <span class="emo-checkin-icon">😢</span>
+                    <strong>Buồn bã</strong>
+                    <small>Chùng xuống, hụt hẫng</small>
+                  </button>
+                  <button type="button" class="emo-checkin-card" data-emotion="LoAu" onclick="selectCheckinEmotion('LoAu')">
+                    <span class="emo-checkin-icon">😨</span>
+                    <strong>Lo âu</strong>
+                    <small>Bồn chồn, áp lực</small>
+                  </button>
+                  <button type="button" class="emo-checkin-card" data-emotion="TucGian" onclick="selectCheckinEmotion('TucGian')">
+                    <span class="emo-checkin-icon">😡</span>
+                    <strong>Tức giận</strong>
+                    <small>Khó chịu, căng thẳng</small>
+                  </button>
                 </div>
 
-                <label class="file-upload-zone mt-16">
-                  <i data-lucide="image-plus"></i>
-                  <div><strong>Tải ảnh khuôn mặt lên để phân tích</strong><p id="uploaded-face-name">Hỗ trợ JPG, PNG, WEBP (ảnh rõ mặt, đủ sáng)</p></div>
-                  <input type="file" accept="image/*" onchange="handleFaceImageUpload(event)" />
-                </label>
+                <div class="form-group mt-16">
+                  <div class="range-header">
+                    <label for="checkin-intensity">Mức độ cảm xúc hiện tại (1 – 10)</label>
+                    <strong id="checkin-intensity-val" class="text-purple">7 / 10</strong>
+                  </div>
+                  <input type="range" id="checkin-intensity" min="1" max="10" value="7" oninput="document.getElementById('checkin-intensity-val').textContent=this.value+' / 10'" />
+                </div>
 
-                <div id="snapshot-box" class="snapshot-box hidden">
-                  <div class="snapshot-header"><span>Ảnh chụp gần nhất</span><button class="text-btn" onclick="clearSnapshot()">Xóa ảnh</button></div>
-                  <img id="snapshot-preview" alt="Ảnh chụp" />
+                <div class="form-group">
+                  <label for="checkin-note">Điều gì đang diễn ra với bạn? <span class="label-muted">(Không bắt buộc)</span></label>
+                  <textarea id="checkin-note" class="form-control" rows="2" placeholder="Ví dụ: Hôm nay mình hơi mệt vì bài tập hoặc vừa nhận được tin vui..."></textarea>
+                </div>
+
+                <div class="btn-group-wrap">
+                  <button type="button" class="btn btn-primary" onclick="analyzeSelectedEmotion()">
+                    <i data-lucide="sparkles"></i>
+                    <span>Phân tích cảm xúc</span>
+                  </button>
+                  <button type="button" class="btn btn-soft-purple" onclick="saveCheckinToJournal()">
+                    <i data-lucide="book-plus"></i>
+                    <span>Lưu thành nhật ký</span>
+                  </button>
                 </div>
               </div>
 
               <div class="stack-col">
                 <div class="card">
-                  <div class="card-header"><div><h3 class="card-title">Kết quả nhận diện thực tế</h3><p class="card-subtitle">Xác suất biểu cảm đo trực tiếp từ khuôn mặt phát hiện được</p></div></div>
-                  <div class="detected-hero-box">
-                    <div id="detected-emoji" class="detected-emoji">🔍</div>
-                    <div class="detected-meta">
-                      <span id="detected-badge" class="badge badge-neutral">Chưa phân tích</span>
-                      <h2 id="detected-name">Chờ hình ảnh đầu vào</h2>
-                      <p id="detected-confidence">Hãy bật camera hoặc tải ảnh khuôn mặt và nhấn "Phân tích khuôn mặt".</p>
+                  <div class="card-header">
+                    <div>
+                      <h3 class="card-title">Kết quả phân tích cảm xúc</h3>
+                      <p class="card-subtitle">Đánh giá trạng thái tinh thần và định hướng tích cực dành cho bạn</p>
                     </div>
                   </div>
-                  <div class="chart-container sm"><canvas id="detection-bar-chart"></canvas></div>
+
+                  <div class="detected-hero-box">
+                    <div id="checkin-result-emoji" class="detected-emoji">😊</div>
+                    <div class="detected-meta">
+                      <span id="checkin-result-badge" class="badge badge-neutral">Chưa phân tích</span>
+                      <h2 id="checkin-result-name">Vui vẻ</h2>
+                      <p id="checkin-result-score">Hãy chọn biểu tượng cảm xúc bên trái và nhấn <strong>"Phân tích cảm xúc"</strong>.</p>
+                    </div>
+                  </div>
+
+                  <div id="checkin-analysis-box" class="analysis-detail-card">
+                    <h4><i data-lucide="heart-handshake"></i> Góc nhìn &amp; Lời khuyên tích cực</h4>
+                    <p id="checkin-analysis-text">MoodMirror luôn sẵn sàng lắng nghe. Dù bạn đang vui hay đang trải qua một ngày nhiều nỗi buồn, việc gọi tên đúng cảm xúc chính là bước đầu tiên để chăm sóc bản thân.</p>
+                    <div id="checkin-advice-list" class="advice-pill-list"></div>
+                    <div id="checkin-support-actions" class="btn-group-wrap mt-12 hidden">
+                      <button type="button" class="btn btn-teal btn-sm" onclick="navigateTo('ai-coach')">
+                        <i data-lucide="wind"></i>
+                        <span>Thử hít thở 4-7-8 dịu tâm trí</span>
+                      </button>
+                      <button type="button" class="btn btn-outline btn-sm" onclick="navigateTo('ai-coach')">
+                        <i data-lucide="message-circle-heart"></i>
+                        <span>Trò chuyện cùng Trợ lý AI</span>
+                      </button>
+                    </div>
+                  </div>
                 </div>
 
                 <div class="card">
-                  <div class="card-header"><div><h3 class="card-title">Lịch sử nhận diện</h3><p class="card-subtitle">Chỉ lưu các lần phát hiện khuôn mặt hợp lệ</p></div></div>
-                  <div id="detection-history-list" class="compact-history-list"></div>
+                  <div class="card-header">
+                    <div>
+                      <h3 class="card-title">Lịch sử check-in cảm xúc</h3>
+                      <p class="card-subtitle">Các trạng thái cảm xúc bạn đã chọn gần đây</p>
+                    </div>
+                  </div>
+                  <div id="checkin-history-list" class="compact-history-list"></div>
                 </div>
               </div>
             </div>
@@ -467,12 +529,12 @@
 
           <!-- 6. THỐNG KÊ PHÂN TÍCH -->
           <section id="page-analytics" class="page-section">
-            <div class="page-header"><div><h1>Thống kê phân tích</h1><p>Số liệu thống kê thực tế từ toàn bộ nhật ký cảm xúc của bạn</p></div></div>
+            <div class="page-header"><div><h1>Thống kê phân tích</h1><p>Số liệu thống kê thực tế từ toàn bộ nhật ký và check-in cảm xúc của bạn</p></div></div>
             <div class="analytics-kpi-grid">
               <div class="card kpi-card"><span class="kpi-label">Cảm xúc phổ biến nhất</span><strong id="ana-top-emotion" class="kpi-value">Chưa có</strong><span id="ana-top-emotion-pct" class="kpi-sub">0 bản ghi</span></div>
               <div class="card kpi-card"><span class="kpi-label">Điểm tâm trạng trung bình</span><strong id="ana-avg-score" class="kpi-value text-purple">0 / 100</strong><span class="kpi-sub">Từ dữ liệu thực tế</span></div>
               <div class="card kpi-card"><span class="kpi-label">Ngày tích cực nhất</span><strong id="ana-best-day" class="kpi-value text-teal">Chưa có</strong><span id="ana-best-day-score" class="kpi-sub">—</span></div>
-              <div class="card kpi-card"><span class="kpi-label">Tổng số bản ghi</span><strong id="ana-total-entries" class="kpi-value">0</strong><span class="kpi-sub">Nhật ký &amp; Nhận diện</span></div>
+              <div class="card kpi-card"><span class="kpi-label">Tổng số bản ghi</span><strong id="ana-total-entries" class="kpi-value">0</strong><span class="kpi-sub">Check-in, Nhật ký &amp; Giọng nói</span></div>
             </div>
 
             <div class="two-col-grid" style="margin-bottom:22px">
@@ -512,10 +574,10 @@
                 </div>
                 <div id="chat-messages" class="chat-messages"></div>
                 <div class="quick-prompts-row">
+                  <button type="button" class="prompt-chip" onclick="sendQuickPrompt('Hôm nay tôi cảm thấy khá buồn và hụt hẫng.')">😢 Đang thấy buồn</button>
                   <button type="button" class="prompt-chip" onclick="sendQuickPrompt('Hôm nay tôi cảm thấy khá áp lực vì công việc.')">💼 Áp lực công việc</button>
                   <button type="button" class="prompt-chip" onclick="sendQuickPrompt('Tôi đang thấy lo âu và khó tập trung.')">🌊 Lo âu &amp; mất tập trung</button>
                   <button type="button" class="prompt-chip" onclick="sendQuickPrompt('Hôm nay tôi có niềm vui nhỏ và thấy biết ơn.')">☀️ Chia sẻ niềm vui</button>
-                  <button type="button" class="prompt-chip" onclick="sendQuickPrompt('Hãy gợi ý cho tôi bài tập thư giãn nhanh.')">🧘 Gợi ý thư giãn</button>
                 </div>
                 <form class="chat-input-bar" onsubmit="handleChatSubmit(event)">
                   <input type="text" id="chat-input" class="form-control" placeholder="Chia sẻ cảm xúc hoặc điều bạn đang nghĩ..." required />
@@ -644,8 +706,8 @@
                 <div class="card privacy-card">
                   <div class="card-header"><div><h3 class="card-title">Cam kết minh bạch dữ liệu</h3></div><span class="icon-badge teal"><i data-lucide="shield-check"></i></span></div>
                   <ul class="privacy-list">
-                    <li><strong>Không dùng số liệu giả:</strong> Mọi biểu đồ, điểm tâm trạng và báo cáo đều khởi tạo từ 0 và tính toán hoàn toàn dựa trên dữ liệu bạn nhập hoặc phân tích.</li>
-                    <li><strong>Nhận diện khuôn mặt thực:</strong> Sử dụng mạng nơ-ron phát hiện khuôn mặt trực tiếp trên trình duyệt; từ chối xuất kết quả nếu ảnh không có khuôn mặt.</li>
+                    <li><strong>Không dùng số liệu giả:</strong> Mọi biểu đồ, điểm tâm trạng và báo cáo đều khởi tạo từ 0 và tính toán hoàn toàn dựa trên dữ liệu bạn nhập hoặc check-in.</li>
+                    <li><strong>Đồng hành tích cực:</strong> Khi bạn chọn biểu tượng cảm xúc buồn hoặc lo âu, hệ thống phân tích nguyên nhân và gợi ý giải pháp xoa dịu tinh thần phù hợp.</li>
                     <li><strong>Lưu trữ cục bộ:</strong> Toàn bộ dữ liệu nằm trong trình duyệt của bạn, không gửi lên máy chủ bên ngoài.</li>
                   </ul>
                 </div>
