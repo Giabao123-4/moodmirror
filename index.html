@@ -277,7 +277,7 @@
             </div>
 
             <div class="two-col-grid">
-              <div class="card">
+              <div class="card checkin-left-card">
                 <div class="card-header">
                   <div>
                     <h3 class="card-title">Chọn biểu tượng cảm xúc của bạn</h3>
@@ -328,10 +328,10 @@
 
                 <div class="form-group">
                   <label for="checkin-note">Điều gì đang diễn ra với bạn? <span class="label-muted">(Không bắt buộc)</span></label>
-                  <textarea id="checkin-note" class="form-control" rows="2" placeholder="Ví dụ: Hôm nay mình hơi mệt vì bài tập hoặc vừa nhận được tin vui..."></textarea>
+                  <textarea id="checkin-note" class="form-control" rows="3" placeholder="Ví dụ: Hôm nay mình hơi mệt vì bài tập hoặc vừa nhận được tin vui..."></textarea>
                 </div>
 
-                <div class="btn-group-wrap">
+                <div class="btn-group-wrap mt-auto">
                   <button type="button" class="btn btn-primary" onclick="analyzeSelectedEmotion()">
                     <i data-lucide="sparkles"></i>
                     <span>Phân tích cảm xúc</span>
@@ -362,9 +362,14 @@
                   </div>
 
                   <div id="checkin-analysis-box" class="analysis-detail-card">
-                    <h4><i data-lucide="heart-handshake"></i> Góc nhìn &amp; Lời khuyên tích cực</h4>
-                    <p id="checkin-analysis-text">MoodMirror luôn sẵn sàng lắng nghe. Dù bạn đang vui hay đang trải qua một ngày nhiều nỗi buồn, việc gọi tên đúng cảm xúc chính là bước đầu tiên để chăm sóc bản thân.</p>
-                    <div id="checkin-advice-list" class="advice-pill-list"></div>
+                    <div>
+                      <h4><i data-lucide="heart-handshake"></i> Góc nhìn &amp; Lời khuyên tích cực</h4>
+                      <p id="checkin-analysis-text">MoodMirror luôn sẵn sàng lắng nghe. Dù bạn đang vui hay đang trải qua một ngày nhiều nỗi buồn, việc gọi tên đúng cảm xúc chính là bước đầu tiên để chăm sóc bản thân.</p>
+                      <div id="checkin-advice-list" class="advice-pill-list">
+                        <div class="advice-pill-item">✨ Chọn một biểu tượng cảm xúc bên trái để xem phân tích chi tiết trạng thái của bạn.</div>
+                        <div class="advice-pill-item">✨ Nếu bạn đang buồn bã hoặc lo âu, hệ thống sẽ gợi ý các bước xoa dịu tinh thần ngay tại đây.</div>
+                      </div>
+                    </div>
                     <div id="checkin-support-actions" class="btn-group-wrap mt-12 hidden">
                       <button type="button" class="btn btn-teal btn-sm" onclick="navigateTo('ai-coach')">
                         <i data-lucide="wind"></i>
