@@ -1,13 +1,64 @@
-const STORAGE_KEY = 'moodmirror_vi_real_v1';
-const FACE_MODEL_URL = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model/';
+const STORAGE_KEY = 'moodmirror_vi_real_v2';
 
 const EMOTIONS = {
-  VuiVe:      { emoji: '😊', label: 'Vui vẻ',      color: '#00D4AA', cal: 'mood-green',  score: 92 },
-  NgacNhien:  { emoji: '😲', label: 'Ngạc nhiên',  color: '#38BDF8', cal: 'mood-green',  score: 82 },
-  BinhThuong: { emoji: '😐', label: 'Bình thường', color: '#6C63FF', cal: 'mood-yellow', score: 70 },
-  LoAu:       { emoji: '😨', label: 'Lo âu',       color: '#F97316', cal: 'mood-orange', score: 46 },
-  TucGian:    { emoji: '😡', label: 'Tức giận',    color: '#FB7185', cal: 'mood-orange', score: 40 },
-  BuonBa:     { emoji: '😢', label: 'Buồn bã',     color: '#EF4444', cal: 'mood-red',    score: 36 }
+  VuiVe:      { emoji: '😊', label: 'Vui vẻ',      color: '#00D4AA', cal: 'mood-green',  score: 92, group: 'positive' },
+  NgacNhien:  { emoji: '😲', label: 'Ngạc nhiên',  color: '#38BDF8', cal: 'mood-green',  score: 82, group: 'positive' },
+  BinhThuong: { emoji: '😐', label: 'Bình thường', color: '#6C63FF', cal: 'mood-yellow', score: 70, group: 'neutral'  },
+  LoAu:       { emoji: '😨', label: 'Lo âu',       color: '#F97316', cal: 'mood-orange', score: 46, group: 'negative' },
+  TucGian:    { emoji: '😡', label: 'Tức giận',    color: '#FB7185', cal: 'mood-orange', score: 40, group: 'negative' },
+  BuonBa:     { emoji: '😢', label: 'Buồn bã',     color: '#EF4444', cal: 'mood-red',    score: 36, group: 'negative' }
+};
+
+const EMOTION_GUIDANCE = {
+  VuiVe: {
+    summary: 'Bạn đang mang nguồn năng lượng tích cực, cởi mở và đầy hứng khởi. Đây là trạng thái tuyệt vời để sáng tạo, kết nối và lan tỏa niềm vui đến mọi người xung quanh.',
+    advices: [
+      'Ghi lại điều khiến bạn mỉm cười hôm nay để làm "kho dự trữ năng lượng" cho những ngày bận rộn.',
+      'Chia sẻ lời hỏi thăm hoặc lời cảm ơn chân thành tới một người bạn hoặc người thân.',
+      'Tận dụng tinh thần tích cực này để hoàn thành một mục tiêu nhỏ mà bạn yêu thích.'
+    ]
+  },
+  NgacNhien: {
+    summary: 'Tâm trí bạn đang đón nhận một điều mới mẻ hoặc bất ngờ. Sự ngạc nhiên giúp đánh thức sự tò mò và mở rộng góc nhìn của bạn trước cuộc sống.',
+    advices: [
+      'Dành vài giây quan sát xem điều bất ngờ này mang lại cơ hội hoặc bài học gì cho bạn.',
+      'Hít thở chậm để sắp xếp lại suy nghĩ trước khi đưa ra quyết định quan trọng.',
+      'Ghi chú lại cảm nhận mới mẻ này vào nhật ký để lưu giữ trải nghiệm đáng nhớ.'
+    ]
+  },
+  BinhThuong: {
+    summary: 'Tâm trạng của bạn đang ở trạng thái cân bằng, điềm tĩnh và ổn định. Sự bình yên nhẹ nhàng này chính là nền tảng vững chắc cho sức khỏe tinh thần.',
+    advices: [
+      'Uống một ly nước ấm, vươn vai nhẹ nhàng để cơ thể duy trì sự thư thái.',
+      'Dành 5 phút nghe một bản nhạc dịu êm hoặc đọc vài trang sách yêu thích.',
+      'Tự thưởng cho mình một lời khen vì đã giữ được nhịp sống ổn định hôm nay.'
+    ]
+  },
+  BuonBa: {
+    summary: 'Không sao cả nếu hôm nay lòng bạn có chút chùng xuống. Nỗi buồn là một phần tự nhiên của con người — bạn không cần phải gồng mình tỏ ra ổn ngay lập tức, hãy dịu dàng với chính mình nhé.',
+    advices: [
+      'Hãy cho phép bản thân nghỉ ngơi một chút: nhắm mắt lại, hít sâu 4 giây và thở ra chậm rãi để thả lỏng lồng ngực.',
+      'Nhớ rằng cảm xúc buồn giống như một đám mây ngang qua — nó có mặt lúc này nhưng sẽ không ở lại mãi mãi.',
+      'Làm một việc nhỏ thật ấm áp cho bản thân: uống trà ấm, đi dạo hít thở khí trời hoặc nhắn tin cho người bạn tin cậy.',
+      'Bạn đã rất cố gắng rồi. Chỉ cần bước từng bước thật nhỏ hôm nay cũng đã là một điều đáng trân trọng.'
+    ]
+  },
+  LoAu: {
+    summary: 'Tâm trí bạn đang phải gánh nhiều suy nghĩ và lo lắng cho những điều phía trước. Hãy kéo sự chú ý trở về hiện tại — ngay lúc này bạn đang an toàn và có thể giải quyết từng việc một.',
+    advices: [
+      'Thực hành ngay nhịp thở 4-7-8 (hít vào 4s – giữ 7s – thở ra 8s) để làm dịu hệ thần kinh trong 1 phút.',
+      'Viết 3 điều đang khiến bạn lo ra giấy và chọn ra duy nhất 1 việc nhỏ nhất có thể làm ngay bây giờ.',
+      'Thả lỏng hai vai, đặt bàn chân vững trên mặt sàn và thử bài tập giác quan 5-4-3-2-1 ở mục Trợ lý AI.'
+    ]
+  },
+  TucGian: {
+    summary: 'Cơn giận thường là tín hiệu cho thấy một giới hạn hoặc kỳ vọng của bạn đang bị chạm tới. Tạm dừng một nhịp trước khi phản ứng sẽ giúp bạn bảo vệ sự bình an của chính mình.',
+    advices: [
+      'Tạm rời khỏi tình huống gây căng thẳng trong 3–5 phút và uống một ngụm nước mát.',
+      'Thở ra thật chậm và dài hơn nhịp hít vào để hạ nhiệt nhịp tim và giải tỏa áp lực.',
+      'Viết thẳng những điều khiến bạn bực bội ra nhật ký để trút bỏ gánh nặng cảm xúc một cách an toàn.'
+    ]
+  }
 };
 
 const GRATITUDE_PROMPTS = [
@@ -17,10 +68,9 @@ const GRATITUDE_PROMPTS = [
   '"Một bản nhạc, món ăn hay góc nhỏ nào giúp bạn thấy bình yên hôm nay?"'
 ];
 
-let appState = null, charts = {}, selectedJournalEmotion = 'VuiVe';
+let appState = null, charts = {}, selectedJournalEmotion = 'VuiVe', selectedCheckinEmotion = 'VuiVe';
 let currentCalendarDate = new Date(), selectedCalendarDateStr = formatDateISO(new Date());
 let analyticsTrendMode = 'week', reportPeriod = 'week', gratitudeIndex = 0;
-let mediaStream = null, faceModelsLoaded = false, activeFaceSource = null;
 let mediaRecorder = null, audioChunks = [], latestAudioBlob = null;
 let recordInterval = null, recordSeconds = 0, waveAnimId = null;
 let breathingInterval = null, breathingActive = false;
@@ -31,15 +81,14 @@ function formatDateISO(d) {
 function getDaysAgoISO(n) { const d = new Date(); d.setDate(d.getDate() - n); return formatDateISO(d); }
 function escapeHTML(s) { return String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c])); }
 
-// Khởi tạo dữ liệu rỗng thực tế (không số liệu giả)
 function getInitialState() {
   return {
     profile: { name: 'Người dùng', goal: 'Lắng nghe và cân bằng cảm xúc mỗi ngày', theme: 'light', reminder: false, reminderTime: '20:30' },
     journals: [],
-    detections: [],
+    checkins: [],
     voiceAnalyses: [],
     challenges: [
-      { id: 'c1', title: '7 ngày ghi nhận cảm xúc', desc: 'Viết nhật ký cảm xúc đều đặn trong 7 ngày.', current: 0, target: 7, points: 100, completed: false },
+      { id: 'c1', title: '7 ngày ghi nhận cảm xúc', desc: 'Check-in hoặc viết nhật ký cảm xúc đều đặn trong 7 ngày.', current: 0, target: 7, points: 100, completed: false },
       { id: 'c2', title: 'Viết 5 bài nhật ký sâu sắc', desc: 'Ghi lại suy nghĩ và mức độ cảm xúc chân thật.', current: 0, target: 5, points: 80, completed: false },
       { id: 'c3', title: 'Thực hành hít thở 4-7-8', desc: 'Hoàn thành 5 lượt điều hòa hơi thở giảm căng thẳng.', current: 0, target: 5, points: 60, completed: false },
       { id: 'c4', title: 'Ghi nhận 3 điều biết ơn', desc: 'Lưu lại 3 điều tích cực bạn trân trọng trong cuộc sống.', current: 0, target: 3, points: 60, completed: false }
@@ -51,7 +100,8 @@ function getInitialState() {
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    appState = raw ? JSON.parse(raw) : getInitialState();
+    appState = raw ? { ...getInitialState(), ...JSON.parse(raw) } : getInitialState();
+    if (!Array.isArray(appState.checkins)) appState.checkins = [];
     if (!raw) saveState();
   } catch { appState = getInitialState(); }
 }
@@ -78,9 +128,8 @@ function toggleTheme() { appState.profile.theme = appState.profile.theme === 'da
 function toggleThemeFromSwitch(dark) { appState.profile.theme = dark ? 'dark' : 'light'; saveState(); applyTheme(appState.profile.theme); refreshAllViews(); }
 
 function enterApp(page = 'dashboard') { document.getElementById('landing-view').classList.add('hidden'); document.getElementById('app-view').classList.remove('hidden'); navigateTo(page); }
-function showLanding() { stopCamera(); document.getElementById('app-view').classList.add('hidden'); document.getElementById('landing-view').classList.remove('hidden'); refreshLandingPreview(); }
+function showLanding() { document.getElementById('app-view').classList.add('hidden'); document.getElementById('landing-view').classList.remove('hidden'); refreshLandingPreview(); }
 function navigateTo(page) {
-  if (page !== 'emotion-detection') stopCamera();
   document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
   document.getElementById(`page-${page}`)?.classList.add('active');
   document.querySelectorAll('.sidebar-nav .nav-item').forEach(b => b.classList.toggle('active', b.dataset.page === page));
@@ -91,30 +140,39 @@ function toggleSidebarCollapse() { document.getElementById('sidebar').classList.
 function openMobileSidebar() { document.getElementById('sidebar').classList.add('mobile-open'); document.getElementById('sidebar-backdrop').classList.add('active'); }
 function closeMobileSidebar() { document.getElementById('sidebar').classList.remove('mobile-open'); document.getElementById('sidebar-backdrop').classList.remove('active'); }
 
-// Tính toán thống kê 100% từ dữ liệu thực
+// Tính điểm 1 bản ghi cảm xúc
+function calcEntryScore(emotionKey, intensity) {
+  const k = EMOTIONS[emotionKey] ? emotionKey : 'BinhThuong';
+  const base = EMOTIONS[k].score;
+  const factor = (Number(intensity) || 5) / 10;
+  if (k === 'VuiVe' || k === 'NgacNhien') return Math.min(100, Math.round(base * (0.85 + factor * 0.15)));
+  if (k === 'BinhThuong') return 70;
+  return Math.max(20, Math.round(base * (1.15 - factor * 0.25)));
+}
+
+// Tính toán thống kê 100% từ dữ liệu thực (nhật ký + check-in icon)
 function computeMoodStats() {
   const counts = { VuiVe: 0, NgacNhien: 0, BinhThuong: 0, LoAu: 0, TucGian: 0, BuonBa: 0 };
-  const journals = appState.journals || [];
-  if (!journals.length) {
-    return { hasData: false, happyPct: 0, neutralPct: 0, sadPct: 0, moodScore: 0, topEmotion: null, counts };
+  const combined = [
+    ...(appState.journals || []).map(j => ({ emotion: j.emotion, intensity: j.intensity })),
+    ...(appState.checkins || []).map(c => ({ emotion: c.emotion, intensity: c.intensity }))
+  ];
+  if (!combined.length) {
+    return { hasData: false, happyPct: 0, neutralPct: 0, sadPct: 0, moodScore: 0, topEmotion: null, counts, totalRecords: 0 };
   }
   let totalScore = 0;
-  journals.forEach(j => {
-    const k = EMOTIONS[j.emotion] ? j.emotion : 'BinhThuong';
+  combined.forEach(item => {
+    const k = EMOTIONS[item.emotion] ? item.emotion : 'BinhThuong';
     counts[k]++;
-    const base = EMOTIONS[k].score;
-    const factor = (Number(j.intensity) || 5) / 10;
-    const s = (k === 'VuiVe' || k === 'NgacNhien') ? Math.min(100, Math.round(base * (0.85 + factor * 0.15)))
-      : k === 'BinhThuong' ? 70 : Math.max(20, Math.round(base * (1.15 - factor * 0.25)));
-    totalScore += s;
+    totalScore += calcEntryScore(k, item.intensity);
   });
-  const total = journals.length;
+  const total = combined.length;
   const happyPct = Math.round(((counts.VuiVe + counts.NgacNhien) / total) * 100);
   const neutralPct = Math.round((counts.BinhThuong / total) * 100);
   const sadPct = Math.max(0, 100 - happyPct - neutralPct);
   const moodScore = Math.round(totalScore / total);
   const topEmotion = Object.keys(counts).reduce((a, b) => counts[a] >= counts[b] ? a : b);
-  return { hasData: true, happyPct, neutralPct, sadPct, moodScore, topEmotion, counts };
+  return { hasData: true, happyPct, neutralPct, sadPct, moodScore, topEmotion, counts, totalRecords: total };
 }
 
 function refreshLandingPreview() {
@@ -124,8 +182,8 @@ function refreshLandingPreview() {
   document.getElementById('hero-preview-neutral').textContent = `${s.neutralPct}%`;
   document.getElementById('hero-preview-sad').textContent = `${s.sadPct}%`;
   document.getElementById('hero-preview-status').textContent = s.hasData
-    ? `Tổng hợp từ ${appState.journals.length} nhật ký cảm xúc thực tế của bạn.`
-    : 'Chưa có dữ liệu ghi nhận. Hãy bắt đầu nhật ký hoặc quét cảm xúc đầu tiên.';
+    ? `Tổng hợp từ ${s.totalRecords} lượt check-in và nhật ký cảm xúc thực tế của bạn.`
+    : 'Chưa có dữ liệu ghi nhận. Hãy chọn biểu tượng cảm xúc hoặc viết nhật ký đầu tiên.';
 }
 
 function updateHeaderPersonalization() {
@@ -165,7 +223,7 @@ function renderDashboard() {
   if (!stats.hasData) {
     scoreBar.classList.add('teal'); scoreBadge.classList.add('badge-neutral');
     scoreBadge.textContent = 'Chưa có dữ liệu';
-    scoreDesc.textContent = 'Hãy viết nhật ký đầu tiên để hệ thống tính điểm tâm trạng thực tế.';
+    scoreDesc.textContent = 'Hãy check-in cảm xúc hoặc viết nhật ký để tính điểm tâm trạng thực tế.';
   } else if (stats.moodScore >= 75) {
     scoreBar.classList.add('teal'); scoreBadge.classList.add('badge-teal');
     scoreBadge.textContent = 'Tích cực';
@@ -177,26 +235,32 @@ function renderDashboard() {
   } else {
     scoreBar.classList.add('coral'); scoreBadge.classList.add('badge-danger');
     scoreBadge.textContent = 'Cần quan tâm';
-    scoreDesc.textContent = 'Bạn đang có nhiều cảm xúc căng thẳng/buồn bã, hãy nghỉ ngơi nhé.';
+    scoreDesc.textContent = 'Bạn đang có nhiều cảm xúc buồn bã/lo âu, hãy nghỉ ngơi và chăm sóc bản thân nhé.';
   }
 
-  const uniqueDays = new Set(appState.journals.map(j => j.date)).size;
+  const allDates = new Set([
+    ...appState.journals.map(j => j.date),
+    ...appState.checkins.map(c => c.date)
+  ]);
   const totalPoints = appState.challenges.reduce((s, c) => s + (c.completed ? c.points : 0), 0);
   document.getElementById('dash-journal-count').textContent = appState.journals.length;
-  document.getElementById('dash-streak-count').textContent = `${uniqueDays} ngày`;
+  document.getElementById('dash-streak-count').textContent = `${allDates.size} ngày`;
   document.getElementById('dash-points-count').textContent = totalPoints;
   document.getElementById('dash-top-emotion').textContent = stats.topEmotion ? `${EMOTIONS[stats.topEmotion].label} ${EMOTIONS[stats.topEmotion].emoji}` : 'Chưa có';
 
   const actEl = document.getElementById('dashboard-activities');
   const items = [
+    ...appState.checkins.slice(0, 3).map(c => ({
+      emoji: EMOTIONS[c.emotion].emoji,
+      title: `Check-in cảm xúc: ${EMOTIONS[c.emotion].label}`,
+      meta: `${c.date} ${c.time || ''} • Mức độ ${c.intensity}/10${c.note ? ' • ' + c.note : ''}`,
+      badge: EMOTIONS[c.emotion].group === 'negative' ? 'Cần vỗ về' : EMOTIONS[c.emotion].group === 'positive' ? 'Tích cực' : 'Ổn định',
+      cls: EMOTIONS[c.emotion].group === 'negative' ? 'badge-warning' : EMOTIONS[c.emotion].group === 'positive' ? 'badge-teal' : 'badge-purple'
+    })),
     ...appState.journals.slice(0, 3).map(j => ({
       emoji: EMOTIONS[j.emotion].emoji, title: `Nhật ký: ${j.title}`,
       meta: `${j.date} ${j.time || ''} • Mức độ ${j.intensity}/10`, badge: j.sentiment,
       cls: j.sentiment === 'Tích cực' ? 'badge-teal' : j.sentiment === 'Căng thẳng' ? 'badge-warning' : 'badge-purple'
-    })),
-    ...appState.detections.slice(0, 2).map(d => ({
-      emoji: EMOTIONS[d.emotion].emoji, title: `Nhận diện khuôn mặt: ${EMOTIONS[d.emotion].label}`,
-      meta: `${d.time} • Độ chính xác ${d.confidence}%`, badge: 'Khuôn mặt AI', cls: 'badge-purple'
     })),
     ...appState.voiceAnalyses.slice(0, 2).map(v => ({
       emoji: '🎙️', title: `Giọng nói: ${v.label}`,
@@ -206,7 +270,7 @@ function renderDashboard() {
 
   actEl.innerHTML = items.length
     ? items.slice(0, 5).map(i => `<div class="activity-item"><div class="activity-left"><div class="activity-emoji">${i.emoji}</div><div><div class="activity-title">${escapeHTML(i.title)}</div><div class="activity-meta">${escapeHTML(i.meta)}</div></div></div><span class="badge ${i.cls}">${escapeHTML(i.badge)}</span></div>`).join('')
-    : `<p class="label-muted">Chưa có hoạt động nào. Hãy viết nhật ký, quét khuôn mặt hoặc thu âm giọng nói để bắt đầu.</p>`;
+    : `<p class="label-muted">Chưa có hoạt động nào. Hãy chọn biểu tượng cảm xúc, viết nhật ký hoặc thu âm giọng nói để bắt đầu.</p>`;
 
   renderDashboardCharts(stats);
 }
@@ -237,12 +301,15 @@ function renderDashboardCharts(stats) {
       const iso = getDaysAgoISO(i);
       const d = new Date(); d.setDate(d.getDate() - i);
       labels.push(d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' }));
-      const dayEntries = appState.journals.filter(j => j.date === iso);
-      if (dayEntries.length) {
-        const avg = Math.round(dayEntries.reduce((s, j) => s + Math.min(100, Math.round((EMOTIONS[j.emotion].score + j.intensity * 10) / 2)), 0) / dayEntries.length);
+      const dayItems = [
+        ...appState.journals.filter(j => j.date === iso),
+        ...appState.checkins.filter(c => c.date === iso)
+      ];
+      if (dayItems.length) {
+        const avg = Math.round(dayItems.reduce((s, item) => s + calcEntryScore(item.emotion, item.intensity), 0) / dayItems.length);
         scores.push(avg);
       } else {
-        scores.push(null); // Không bịa số liệu cho ngày không có nhật ký
+        scores.push(null);
       }
     }
     charts.dashLine = new Chart(lineCtx, {
@@ -253,200 +320,128 @@ function renderDashboardCharts(stats) {
   }
 }
 
-// 2. NHẬN DIỆN KHUÔN MẶT THỰC TẾ (FACE-API.JS)
-async function ensureFaceModels() {
-  if (faceModelsLoaded) return;
-  if (!window.faceapi) throw new Error('Chưa tải được thư viện nhận diện khuôn mặt.');
-  showLoading('Đang tải mô hình nhận diện khuôn mặt...');
-  await Promise.all([
-    faceapi.nets.tinyFaceDetector.loadFromUri(FACE_MODEL_URL),
-    faceapi.nets.faceExpressionNet.loadFromUri(FACE_MODEL_URL)
-  ]);
-  faceModelsLoaded = true;
-}
-
-function clearOverlayCanvas() {
-  const c = document.getElementById('face-overlay-canvas');
-  if (c) c.getContext('2d').clearRect(0, 0, c.width, c.height);
-}
-
-async function startCamera() {
-  const video = document.getElementById('webcam-video');
-  const img = document.getElementById('uploaded-face-img');
-  const placeholder = document.getElementById('camera-placeholder');
-  const badge = document.getElementById('cam-status-badge');
-  try {
-    mediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
-    video.srcObject = mediaStream;
-    video.classList.remove('hidden');
-    img.classList.add('hidden');
-    placeholder.classList.add('hidden');
-    clearOverlayCanvas();
-    activeFaceSource = 'video';
-    badge.textContent = 'Camera đang bật';
-    badge.className = 'badge badge-teal';
-    showToast('Đã bật camera thành công!', 'success');
-  } catch {
-    badge.textContent = 'Không truy cập được camera';
-    badge.className = 'badge badge-danger';
-    showToast('Không thể mở camera. Bạn có thể tải ảnh chân dung lên để phân tích.', 'error');
-  }
-}
-
-function stopCamera() {
-  if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
-  const video = document.getElementById('webcam-video');
-  if (video) { video.srcObject = null; video.classList.add('hidden'); }
-  if (activeFaceSource === 'video') {
-    activeFaceSource = null;
-    document.getElementById('camera-placeholder')?.classList.remove('hidden');
-    clearOverlayCanvas();
-  }
-  const badge = document.getElementById('cam-status-badge');
-  if (badge && activeFaceSource !== 'image') { badge.textContent = 'Camera đã tắt'; badge.className = 'badge badge-neutral'; }
-}
-
-function handleFaceImageUpload(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-  stopCamera();
-  const img = document.getElementById('uploaded-face-img');
-  const placeholder = document.getElementById('camera-placeholder');
-  const badge = document.getElementById('cam-status-badge');
-  document.getElementById('uploaded-face-name').textContent = file.name;
-  img.onload = () => {
-    img.classList.remove('hidden');
-    placeholder.classList.add('hidden');
-    clearOverlayCanvas();
-    activeFaceSource = 'image';
-    badge.textContent = 'Đã tải ảnh lên';
-    badge.className = 'badge badge-purple';
-    analyzeCurrentFace();
-  };
-  img.src = URL.createObjectURL(file);
-}
-
-function captureWebcamPhoto() {
-  const video = document.getElementById('webcam-video');
-  if (!mediaStream || !video.videoWidth) return showToast('Vui lòng bật camera trước khi chụp ảnh!', 'error');
-  const c = document.createElement('canvas');
-  c.width = video.videoWidth; c.height = video.videoHeight;
-  const ctx = c.getContext('2d');
-  ctx.translate(c.width, 0); ctx.scale(-1, 1);
-  ctx.drawImage(video, 0, 0);
-  document.getElementById('snapshot-preview').src = c.toDataURL('image/png');
-  document.getElementById('snapshot-box').classList.remove('hidden');
-  showToast('Đã chụp ảnh từ camera!', 'success');
-}
-function clearSnapshot() { document.getElementById('snapshot-box').classList.add('hidden'); document.getElementById('snapshot-preview').src = ''; }
-
-async function analyzeCurrentFace() {
-  const video = document.getElementById('webcam-video');
-  const img = document.getElementById('uploaded-face-img');
-  const sourceEl = activeFaceSource === 'video' ? video : activeFaceSource === 'image' ? img : null;
-
-  if (!sourceEl || (activeFaceSource === 'video' && !video.videoWidth)) {
-    return showToast('Vui lòng bật camera hoặc tải ảnh khuôn mặt lên trước!', 'error');
-  }
-
-  try {
-    await ensureFaceModels();
-    showLoading('Đang phát hiện khuôn mặt và phân tích biểu cảm...');
-
-    const detection = await faceapi
-      .detectSingleFace(sourceEl, new faceapi.TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: 0.45 }))
-      .withFaceExpressions();
-
-    hideLoading();
-    const overlay = document.getElementById('face-overlay-canvas');
-    const dispW = sourceEl.clientWidth || 400;
-    const dispH = sourceEl.clientHeight || 300;
-    overlay.width = dispW;
-    overlay.height = dispH;
-    const ctx = overlay.getContext('2d');
-    ctx.clearRect(0, 0, dispW, dispH);
-
-    // Không phát hiện khuôn mặt -> báo rõ ràng, tuyệt đối không đưa ra kết quả bừa
-    if (!detection) {
-      document.getElementById('detected-emoji').textContent = '⚠️';
-      document.getElementById('detected-badge').textContent = 'Không tìm thấy khuôn mặt';
-      document.getElementById('detected-badge').className = 'badge badge-danger';
-      document.getElementById('detected-name').textContent = 'Không phát hiện khuôn mặt hợp lệ';
-      document.getElementById('detected-confidence').textContent = 'Ảnh không chứa khuôn mặt người hoặc quá mờ/thiếu sáng. Vui lòng thử lại với ảnh rõ mặt.';
-      updateDetectionChart(null);
-      return showToast('Không phát hiện khuôn mặt trong hình ảnh!', 'error');
-    }
-
-    const raw = detection.expressions;
-    const scores = {
-      VuiVe: Math.round((raw.happy || 0) * 100),
-      BinhThuong: Math.round((raw.neutral || 0) * 100),
-      NgacNhien: Math.round((raw.surprised || 0) * 100),
-      BuonBa: Math.round((raw.sad || 0) * 100),
-      LoAu: Math.round((raw.fearful || 0) * 100),
-      TucGian: Math.min(100, Math.round(((raw.angry || 0) + (raw.disgusted || 0)) * 100))
-    };
-
-    const topKey = Object.keys(scores).reduce((a, b) => scores[a] >= scores[b] ? a : b);
-    const topVal = scores[topKey];
-    const meta = EMOTIONS[topKey];
-
-    // Vẽ khung nhận diện khuôn mặt chính xác
-    const resized = faceapi.resizeResults(detection, { width: dispW, height: dispH });
-    const box = resized.detection.box;
-    const drawX = activeFaceSource === 'video' ? dispW - box.x - box.width : box.x;
-    ctx.strokeStyle = '#00D4AA';
-    ctx.lineWidth = 3;
-    ctx.strokeRect(drawX, box.y, box.width, box.height);
-    ctx.fillStyle = '#00D4AA';
-    ctx.fillRect(drawX, Math.max(0, box.y - 26), Math.max(140, box.width), 26);
-    ctx.fillStyle = '#12121D';
-    ctx.font = 'bold 13px Be Vietnam Pro, sans-serif';
-    ctx.fillText(`${meta.label}: ${topVal}%`, drawX + 6, Math.max(17, box.y - 8));
-
-    document.getElementById('detected-emoji').textContent = meta.emoji;
-    document.getElementById('detected-badge').textContent = 'Đã xác thực khuôn mặt';
-    document.getElementById('detected-badge').className = 'badge badge-teal';
-    document.getElementById('detected-name').textContent = meta.label;
-    document.getElementById('detected-confidence').innerHTML = `Độ tin cậy nhận diện: <strong>${topVal}%</strong>`;
-
-    updateDetectionChart(scores);
-
-    const nowTime = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-    appState.detections.unshift({ id: 'd-' + Date.now(), emotion: topKey, confidence: topVal, time: `Hôm nay, ${nowTime}` });
-    appState.detections = appState.detections.slice(0, 8);
-    saveState();
-    renderDetectionHistory();
-    renderDashboard();
-    showToast(`Nhận diện thành công: ${meta.label} (${topVal}%)`, 'success');
-  } catch (err) {
-    hideLoading();
-    showToast('Lỗi khi phân tích hình ảnh: ' + err.message, 'error');
-  }
-}
-
-function updateDetectionChart(scores) {
-  const ctx = document.getElementById('detection-bar-chart');
-  if (!ctx) return;
-  if (charts.detectBar) charts.detectBar.destroy();
-  const txtColor = appState.profile.theme === 'dark' ? '#9D9DB8' : '#7A7A95';
-  const keys = Object.keys(EMOTIONS);
-  charts.detectBar = new Chart(ctx, {
-    type: 'bar',
-    data: {
-      labels: keys.map(k => `${EMOTIONS[k].emoji} ${EMOTIONS[k].label}`),
-      datasets: [{ label: 'Xác suất (%)', data: scores ? keys.map(k => scores[k] || 0) : keys.map(() => 0), backgroundColor: keys.map(k => EMOTIONS[k].color), borderRadius: 7 }]
-    },
-    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, scales: { x: { min: 0, max: 100, ticks: { color: txtColor } }, y: { ticks: { color: txtColor } } }, plugins: { legend: { display: false } } }
+// 2. CHECK-IN & PHÂN TÍCH BIỂU TƯỢNG CẢM XÚC
+function selectCheckinEmotion(emoKey) {
+  if (!EMOTIONS[emoKey]) return;
+  selectedCheckinEmotion = emoKey;
+  document.querySelectorAll('.emo-checkin-card').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.emotion === emoKey);
   });
+  const meta = EMOTIONS[emoKey];
+  document.getElementById('checkin-result-emoji').textContent = meta.emoji;
+  document.getElementById('checkin-result-name').textContent = meta.label;
 }
 
-function renderDetectionHistory() {
-  const el = document.getElementById('detection-history-list');
+function analyzeSelectedEmotion() {
+  const emoKey = selectedCheckinEmotion;
+  const meta = EMOTIONS[emoKey];
+  const intensity = Number(document.getElementById('checkin-intensity').value) || 7;
+  const note = document.getElementById('checkin-note').value.trim();
+  const guide = EMOTION_GUIDANCE[emoKey];
+  const score = calcEntryScore(emoKey, intensity);
+  const isNegative = meta.group === 'negative';
+
+  document.getElementById('checkin-result-emoji').textContent = meta.emoji;
+  document.getElementById('checkin-result-name').textContent = `${meta.label} (${intensity}/10)`;
+
+  const badge = document.getElementById('checkin-result-badge');
+  const statusBadge = document.getElementById('checkin-status-badge');
+  if (isNegative) {
+    badge.textContent = 'Lời khuyên tích cực dành cho bạn';
+    badge.className = 'badge badge-warning';
+    statusBadge.textContent = 'Cần được vỗ về';
+    statusBadge.className = 'badge badge-warning';
+  } else if (meta.group === 'positive') {
+    badge.textContent = 'Năng lượng tích cực';
+    badge.className = 'badge badge-teal';
+    statusBadge.textContent = 'Tâm trạng tích cực';
+    statusBadge.className = 'badge badge-teal';
+  } else {
+    badge.textContent = 'Trạng thái cân bằng';
+    badge.className = 'badge badge-purple';
+    statusBadge.textContent = 'Tâm trạng ổn định';
+    statusBadge.className = 'badge badge-purple';
+  }
+
+  document.getElementById('checkin-result-score').innerHTML = `Chỉ số cân bằng hiện tại: <strong>${score} / 100</strong>${note ? ` • Ghi chú: <em>"${escapeHTML(note)}"</em>` : ''}`;
+
+  const box = document.getElementById('checkin-analysis-box');
+  box.classList.toggle('supportive', isNegative);
+
+  let summaryText = guide.summary;
+  if (note) {
+    const lowNote = note.toLowerCase();
+    if (isNegative && (lowNote.includes('thi') || lowNote.includes('bài') || lowNote.includes('học') || lowNote.includes('việc') || lowNote.includes('deadline'))) {
+      summaryText += ' Áp lực học tập và công việc đôi khi khiến bạn kiệt sức, nhưng kết quả một ngày không định nghĩa giá trị con người bạn.';
+    } else if (isNegative && (lowNote.includes('một mình') || lowNote.includes('cô đơn') || lowNote.includes('cãi') || lowNote.includes('nhớ'))) {
+      summaryText += ' Khi cảm thấy lạc lõng hay tổn thương trong các mối quan hệ, sự dịu dàng với bản thân lại càng quan trọng hơn bao giờ hết.';
+    }
+  }
+  document.getElementById('checkin-analysis-text').textContent = summaryText;
+
+  document.getElementById('checkin-advice-list').innerHTML = guide.advices
+    .map(tip => `<div class="advice-pill-item">✨ ${escapeHTML(tip)}</div>`)
+    .join('');
+
+  document.getElementById('checkin-support-actions').classList.toggle('hidden', !isNegative);
+
+  const now = new Date();
+  appState.checkins.unshift({
+    id: 'c-' + Date.now(),
+    date: formatDateISO(now),
+    time: now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }),
+    emotion: emoKey,
+    intensity,
+    note,
+    score
+  });
+  appState.checkins = appState.checkins.slice(0, 12);
+  saveState();
+  renderCheckinHistory();
+  renderDashboard();
+  renderAnalytics();
+  refreshLandingPreview();
+  if (window.lucide) lucide.createIcons();
+
+  showToast(isNegative
+    ? `Đã phân tích cảm xúc ${meta.label}. Hãy đọc lời khuyên tích cực bên cạnh nhé!`
+    : `Đã ghi nhận cảm xúc: ${meta.label} (${score}/100)`, 'success');
+}
+
+function saveCheckinToJournal() {
+  const meta = EMOTIONS[selectedCheckinEmotion];
+  const intensity = Number(document.getElementById('checkin-intensity').value) || 7;
+  const note = document.getElementById('checkin-note').value.trim();
+  const content = note || `Check-in cảm xúc ${meta.label.toLowerCase()} với mức độ ${intensity}/10.`;
+  const res = analyzeJournalSentiment(content, selectedCheckinEmotion);
+  const now = new Date();
+
+  appState.journals.unshift({
+    id: 'j-' + Date.now(),
+    date: formatDateISO(now),
+    time: now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }),
+    title: `Cảm xúc lúc này: ${meta.label}`,
+    emotion: selectedCheckinEmotion,
+    intensity,
+    content,
+    sentiment: res.sentiment,
+    aiComment: res.comment,
+    aiTip: res.tip
+  });
+  saveState();
+  refreshAllViews();
+  showToast('Đã lưu cảm xúc vào Nhật ký!', 'success');
+}
+
+function renderCheckinHistory() {
+  const el = document.getElementById('checkin-history-list');
   if (!el) return;
-  el.innerHTML = appState.detections.length
-    ? appState.detections.map(d => `<div class="compact-history-item"><div><strong>${EMOTIONS[d.emotion].emoji} ${EMOTIONS[d.emotion].label}</strong><div class="label-muted">${d.time}</div></div><span class="badge badge-purple">${d.confidence}%</span></div>`).join('')
-    : `<p class="label-muted">Chưa có lịch sử nhận diện khuôn mặt.</p>`;
+  el.innerHTML = appState.checkins.length
+    ? appState.checkins.slice(0, 6).map(c => {
+        const m = EMOTIONS[c.emotion];
+        return `<div class="compact-history-item"><div><strong>${m.emoji} ${m.label}</strong> <span class="label-muted">(${c.intensity}/10)</span><div class="label-muted">${c.date} ${c.time}${c.note ? ' • ' + escapeHTML(c.note) : ''}</div></div><span class="badge ${m.group === 'negative' ? 'badge-warning' : 'badge-teal'}">${c.score}/100</span></div>`;
+      }).join('')
+    : `<p class="label-muted">Chưa có lịch sử check-in cảm xúc. Hãy chọn một biểu tượng phía trên!</p>`;
 }
 
 // 3. PHÂN TÍCH GIỌNG NÓI THỰC TẾ (WEB AUDIO API)
@@ -708,8 +703,8 @@ function renderMoodCalendar() {
   let html = Array(firstDay).fill('<div class="cal-day empty"></div>').join('');
   for (let d = 1; d <= daysInMonth; d++) {
     const ds = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-    const j = appState.journals.find(x => x.date === ds);
-    const meta = j ? EMOTIONS[j.emotion] : null;
+    const entry = appState.journals.find(x => x.date === ds) || appState.checkins.find(x => x.date === ds);
+    const meta = entry ? EMOTIONS[entry.emotion] : null;
     html += `<div class="cal-day ${meta ? meta.cal : ''} ${ds === selectedCalendarDateStr ? 'selected' : ''}" onclick="selectedCalendarDateStr='${ds}';renderMoodCalendar()"><span>${d}</span><span>${meta ? meta.emoji : ''}</span></div>`;
   }
   document.getElementById('calendar-days-grid').innerHTML = html;
@@ -720,15 +715,21 @@ function renderCalendarDayDetail(ds) {
   document.getElementById('cal-selected-date').textContent = `Ngày ${ds}`;
   const box = document.getElementById('calendar-day-detail');
   const entries = appState.journals.filter(j => j.date === ds);
-  if (!entries.length) {
-    box.innerHTML = `<div class="detail-stat-pill"><p class="label-muted">Chưa có dữ liệu cảm xúc trong ngày này.</p></div><button class="btn btn-soft-purple btn-sm" onclick="navigateTo('mood-journal')">Viết nhật ký ngay</button>`;
+  const checkins = appState.checkins.filter(c => c.date === ds);
+  if (!entries.length && !checkins.length) {
+    box.innerHTML = `<div class="detail-stat-pill"><p class="label-muted">Chưa có dữ liệu cảm xúc trong ngày này.</p></div><button class="btn btn-soft-purple btn-sm" onclick="navigateTo('emotion-checkin')">Check-in cảm xúc ngay</button>`;
     return;
   }
-  box.innerHTML = entries.map(j => {
+  const journalHtml = entries.map(j => {
     const m = EMOTIONS[j.emotion];
-    const sc = Math.min(100, Math.round((m.score + j.intensity * 10) / 2));
-    return `<div class="detail-stat-pill"><span class="label-muted">${j.time || ''} • Điểm: ${sc}/100</span><h4>${m.emoji} ${escapeHTML(j.title)}</h4><p style="font-size:.86rem;margin-top:4px">${escapeHTML(j.content)}</p></div>`;
+    const sc = calcEntryScore(j.emotion, j.intensity);
+    return `<div class="detail-stat-pill"><span class="label-muted">Nhật ký • ${j.time || ''} • Điểm: ${sc}/100</span><h4>${m.emoji} ${escapeHTML(j.title)}</h4><p style="font-size:.86rem;margin-top:4px">${escapeHTML(j.content)}</p></div>`;
   }).join('');
+  const checkinHtml = checkins.map(c => {
+    const m = EMOTIONS[c.emotion];
+    return `<div class="detail-stat-pill"><span class="label-muted">Check-in • ${c.time || ''} • Điểm: ${c.score}/100</span><h4>${m.emoji} ${m.label} (${c.intensity}/10)</h4>${c.note ? `<p style="font-size:.86rem;margin-top:4px">${escapeHTML(c.note)}</p>` : ''}</div>`;
+  }).join('');
+  box.innerHTML = journalHtml + checkinHtml;
 }
 
 // 6. THỐNG KÊ PHÂN TÍCH (100% DỮ LIỆU THỰC)
@@ -742,15 +743,16 @@ function setAnalyticsTrendMode(mode) {
 function renderAnalytics() {
   const stats = computeMoodStats();
   const totalJ = appState.journals.length;
+  const totalC = appState.checkins.length;
   document.getElementById('ana-top-emotion').textContent = stats.topEmotion ? `${EMOTIONS[stats.topEmotion].label} ${EMOTIONS[stats.topEmotion].emoji}` : 'Chưa có';
-  document.getElementById('ana-top-emotion-pct').textContent = stats.topEmotion ? `${stats.counts[stats.topEmotion]} / ${totalJ} nhật ký (${Math.round((stats.counts[stats.topEmotion] / totalJ) * 100)}%)` : '0 bản ghi';
+  document.getElementById('ana-top-emotion-pct').textContent = stats.topEmotion ? `${stats.counts[stats.topEmotion]} / ${stats.totalRecords} bản ghi (${Math.round((stats.counts[stats.topEmotion] / stats.totalRecords) * 100)}%)` : '0 bản ghi';
   document.getElementById('ana-avg-score').textContent = `${stats.moodScore} / 100`;
-  document.getElementById('ana-total-entries').textContent = totalJ + appState.detections.length + appState.voiceAnalyses.length;
+  document.getElementById('ana-total-entries').textContent = totalJ + totalC + appState.voiceAnalyses.length;
 
   let bestDay = 'Chưa có', bestScore = 0;
-  appState.journals.forEach(j => {
-    const sc = Math.min(100, Math.round((EMOTIONS[j.emotion].score + j.intensity * 10) / 2));
-    if (sc > bestScore) { bestScore = sc; bestDay = j.date; }
+  [...appState.journals, ...appState.checkins].forEach(item => {
+    const sc = calcEntryScore(item.emotion, item.intensity);
+    if (sc > bestScore) { bestScore = sc; bestDay = item.date; }
   });
   document.getElementById('ana-best-day').textContent = bestDay;
   document.getElementById('ana-best-day-score').textContent = bestScore ? `Đạt ${bestScore} / 100 điểm` : '—';
@@ -778,8 +780,8 @@ function renderAnalytics() {
       const iso = getDaysAgoISO(i);
       const d = new Date(); d.setDate(d.getDate() - i);
       labels.push(d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' }));
-      const list = appState.journals.filter(j => j.date === iso);
-      vals.push(list.length ? Math.round(list.reduce((s, j) => s + Math.min(100, Math.round((EMOTIONS[j.emotion].score + j.intensity * 10) / 2)), 0) / list.length) : null);
+      const list = [...appState.journals.filter(j => j.date === iso), ...appState.checkins.filter(c => c.date === iso)];
+      vals.push(list.length ? Math.round(list.reduce((s, item) => s + calcEntryScore(item.emotion, item.intensity), 0) / list.length) : null);
     }
     charts.anaLine = new Chart(lineCtx, {
       type: 'line',
@@ -792,10 +794,10 @@ function renderAnalytics() {
   if (barCtx) {
     if (charts.anaBar) charts.anaBar.destroy();
     const sums = [0, 0, 0, 0, 0, 0, 0], cnts = [0, 0, 0, 0, 0, 0, 0];
-    appState.journals.forEach(j => {
-      const wd = new Date(j.date).getDay();
+    [...appState.journals, ...appState.checkins].forEach(item => {
+      const wd = new Date(item.date).getDay();
       const idx = wd === 0 ? 6 : wd - 1;
-      sums[idx] += Math.min(100, Math.round((EMOTIONS[j.emotion].score + j.intensity * 10) / 2));
+      sums[idx] += calcEntryScore(item.emotion, item.intensity);
       cnts[idx]++;
     });
     const avgByDay = sums.map((s, i) => cnts[i] ? Math.round(s / cnts[i]) : 0);
@@ -810,6 +812,7 @@ function renderAnalytics() {
 // 7. TRỢ LÝ AI & HÍT THỞ
 function generateAICoachReply(txt) {
   const t = txt.toLowerCase();
+  if (t.includes('buồn') || t.includes('hụt hẫng') || t.includes('khóc') || t.includes('tệ')) return 'Mình thương cảm với nỗi buồn của bạn lúc này. Bạn không cần phải vội vàng mạnh mẽ đâu — hãy cho phép mình nghỉ ngơi một chút, uống một cốc nước ấm và nhớ rằng ngày mai luôn mang theo những điều nhẹ nhàng hơn.';
   if (t.includes('áp lực') || t.includes('công việc') || t.includes('mệt')) return 'Mình hiểu bạn đang chịu nhiều áp lực. Hãy tạm nghỉ 2 phút, thả lỏng vai và thử bài tập hít thở 4-7-8 ngay bên cạnh để làm dịu nhịp tim nhé.';
   if (t.includes('lo âu') || t.includes('tập trung') || t.includes('sợ')) return 'Khi tâm trí rối bời, bài tập giác quan 5-4-3-2-1 bên phải sẽ giúp bạn neo lại cảm giác an toàn ở hiện tại. Hít thở chậm từng nhịp một nhé.';
   if (t.includes('vui') || t.includes('biết ơn') || t.includes('hạnh phúc')) return 'Thật tuyệt vời! Bạn hãy ghi lại khoảnh khắc tích cực này vào mục "Ghi nhận điều biết ơn" để lưu giữ năng lượng đẹp hôm nay.';
@@ -888,8 +891,8 @@ function renderChallenges() {
   }).join('');
 
   const badges = [
-    { icon: '🌱', title: 'Khởi đầu tích cực', desc: 'Viết nhật ký cảm xúc đầu tiên', ok: appState.journals.length >= 1 },
-    { icon: '🔥', title: 'Kiên trì 5 ngày', desc: 'Có ít nhất 5 nhật ký cảm xúc', ok: appState.journals.length >= 5 },
+    { icon: '🌱', title: 'Khởi đầu tích cực', desc: 'Check-in hoặc viết nhật ký cảm xúc đầu tiên', ok: (appState.journals.length + appState.checkins.length) >= 1 },
+    { icon: '🔥', title: 'Kiên trì 5 lượt', desc: 'Có ít nhất 5 lượt ghi nhận cảm xúc', ok: (appState.journals.length + appState.checkins.length) >= 5 },
     { icon: '💎', title: 'Tâm trí vững vàng', desc: 'Đạt từ 150 điểm thử thách', ok: pts >= 150 },
     { icon: '👑', title: 'Chinh phục toàn bộ', desc: 'Hoàn thành tất cả thử thách', ok: done === appState.challenges.length }
   ];
@@ -908,10 +911,11 @@ function setReportPeriod(p) {
 function renderReports() {
   const isWeek = reportPeriod === 'week', days = isWeek ? 7 : 30;
   const minDate = getDaysAgoISO(days - 1), prevMinDate = getDaysAgoISO(days * 2 - 1);
-  const currEntries = appState.journals.filter(j => j.date >= minDate);
-  const prevEntries = appState.journals.filter(j => j.date >= prevMinDate && j.date < minDate);
+  const allItems = [...appState.journals, ...appState.checkins];
+  const currEntries = allItems.filter(j => j.date >= minDate);
+  const prevEntries = allItems.filter(j => j.date >= prevMinDate && j.date < minDate);
 
-  const calcAvg = list => list.length ? Math.round(list.reduce((s, j) => s + Math.min(100, Math.round((EMOTIONS[j.emotion].score + j.intensity * 10) / 2)), 0) / list.length) : 0;
+  const calcAvg = list => list.length ? Math.round(list.reduce((s, item) => s + calcEntryScore(item.emotion, item.intensity), 0) / list.length) : 0;
   const currAvg = calcAvg(currEntries), prevAvg = calcAvg(prevEntries);
 
   document.getElementById('report-period-tag').textContent = isWeek ? 'BÁO CÁO TUẦN' : 'BÁO CÁO THÁNG';
@@ -932,13 +936,13 @@ function renderReports() {
     : `${currAvg - prevAvg >= 0 ? '+' : ''}${currAvg - prevAvg} điểm so với kỳ trước`;
 
   document.getElementById('rep-overview-text').textContent = currEntries.length
-    ? `Trong ${days} ngày qua, bạn đã ghi nhận ${currEntries.length} nhật ký cảm xúc với điểm tâm trạng trung bình đạt ${currAvg}/100.`
-    : `Chưa có bản ghi cảm xúc nào trong ${days} ngày gần nhất. Hãy viết nhật ký hằng ngày để hệ thống tổng hợp báo cáo chính xác.`;
+    ? `Trong ${days} ngày qua, bạn đã ghi nhận ${currEntries.length} lượt cảm xúc với điểm tâm trạng trung bình đạt ${currAvg}/100.`
+    : `Chưa có bản ghi cảm xúc nào trong ${days} ngày gần nhất. Hãy check-in biểu tượng cảm xúc hoặc viết nhật ký hằng ngày để hệ thống tổng hợp báo cáo chính xác.`;
 
   document.getElementById('rep-suggestions-list').innerHTML = [
-    'Ghi nhật ký cảm xúc đều đặn 3–5 phút mỗi tối để theo dõi biến thiên tâm trạng.',
-    'Sử dụng tính năng nhận diện khuôn mặt hoặc phân tích giọng nói khi cần đánh giá nhanh trạng thái hiện tại.',
-    'Thực hành bài tập hít thở 4-7-8 ngay khi nhận thấy điểm căng thẳng tăng cao.'
+    'Check-in biểu tượng cảm xúc 1–2 lần mỗi ngày để kịp thời nhận diện và điều chỉnh tâm trạng.',
+    'Khi chọn cảm xúc buồn hoặc lo âu, hãy áp dụng ngay lời khuyên tích cực và bài tập hít thở 4-7-8.',
+    'Viết nhật ký cảm xúc ngắn mỗi tối để lưu giữ những khoảnh khắc biết ơn.'
   ].map(s => `<li>${s}</li>`).join('');
 
   const ctx = document.getElementById('report-chart');
@@ -1001,8 +1005,7 @@ function refreshAllViews() {
   refreshLandingPreview();
   updateHeaderPersonalization();
   renderDashboard();
-  updateDetectionChart(null);
-  renderDetectionHistory();
+  renderCheckinHistory();
   renderVoiceMetrics();
   renderVoiceHistory();
   renderJournalList();
